@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Driving Safety Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            padding: 1%;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #c8102e 0%, #ff4444 100%);
+            color: white;
+            padding: 12px 1%;
+            border-radius: 8px;
+            margin-bottom: 1%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 1.3em;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.75em;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 1%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            padding: 1%;
+            gap: 1%;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb {
+            background: #c8102e;
+            border-radius: 4px;
+        }
+
+        .tab-btn {
+            padding: 10px 15px;
+            border: none;
+            background: #f0f0f0;
+            color: #333;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #c8102e 0%, #ff4444 100%);
+            color: white;
+            box-shadow: 0 2px 4px rgba(200,16,46,0.4);
+        }
+
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 1%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid #c8102e;
+            padding: 12px;
+            margin-bottom: 1%;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #c8102e;
+            font-size: 1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p, .card li {
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .card ul {
+            margin-left: 18px;
+            margin-top: 8px;
+        }
+
+        .card li {
+            margin-bottom: 6px;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #c8102e;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left-color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .warning h3 {
+            color: #856404;
+        }
+
+        .emergency {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-left-color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+
+        .emergency h3 {
+            color: #721c24;
+        }
+
+        .success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left-color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .success h3 {
+            color: #155724;
+        }
+
+        .info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border-left-color: #17a2b8;
+            border: 1px solid #17a2b8;
+        }
+
+        .info h3 {
+            color: #0c5460;
+        }
+
+        .sign-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1%;
+            margin-top: 12px;
+        }
+
+        .sign-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border: 2px solid #e9ecef;
+        }
+
+        .sign-icon {
+            font-size: 2.5em;
+            margin-bottom: 6px;
+        }
+
+        .sign-label {
+            font-size: 0.8em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 15px 1%;
+            margin-top: 1%;
+            font-size: 0.8em;
+            opacity: 0.9;
+        }
+
+        .quick-tip {
+            background: linear-gradient(90deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 1%;
+            font-size: 0.85em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .quick-tip strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Philippine Driving Safety Guide</h1>
+            <div class="subtitle">Gabay sa Ligtas na Pagmamaneho</div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-section="basics">Basics</button>
+            <button class="tab-btn" data-section="rules">Road Rules</button>
+            <button class="tab-btn" data-section="signs">Signs</button>
+            <button class="tab-btn" data-section="weather">Weather</button>
+            <button class="tab-btn" data-section="emergency">Emergency</button>
+            <button class="tab-btn" data-section="tips">Safety Tips</button>
+            <button class="tab-btn" data-section="violations">Violations</button>
+        </div>
+
+        <div class="content">
+            <!-- BASICS SECTION -->
+            <div id="basics" class="section active">
+                <div class="quick-tip">
+                    <strong>💡 Quick Reminder:</strong>
+                    Always drive defensively. Expect the unexpected on Philippine roads!
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">📋</span> Driver's License Requirements</h3>
+                    <ul>
+                        <li>Non-Professional: 18 years old minimum</li>
+                        <li>Professional: 21 years old minimum</li>
+                        <li>Valid for 5 years from date of issuance</li>
+                        <li>Must carry license while driving</li>
+                        <li>Renewal: 1 month before expiry</li>
+                    </ul>
+                </div>
+
+                <div class="card success">
+                    <h3><span class="icon">✓</span> Before Driving Checklist</h3>
+                    <ul>
+                        <li>Check tire pressure and condition</li>
+                        <li>Test brakes, lights, and signals</li>
+                        <li>Adjust mirrors and seat position</li>
+                        <li>Ensure seatbelts are functional</li>
+                        <li>Check fuel level</li>
+                        <li>Keep registration and insurance papers</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3><span class="icon">⚖️</span> Required Documents</h3>
+                    <ul>
+                        <li>Valid Driver's License</li>
+                        <li>Official Receipt (OR) of vehicle registration</li>
+                        <li>Certificate of Registration (CR)</li>
+                        <li>Compulsory Third Party Liability Insurance</li>
+                        <li>LTO Emission Test Certificate (for older vehicles)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ROAD RULES SECTION -->
+            <div id="rules" class="section">
+                <div class="quick-tip">
+                    <strong>💡 Key Rule:</strong>
+                    Philippines follows right-hand traffic. Keep to the right, overtake on the left!
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">🚦</span> Speed Limits</h3>
+                    <ul>
+                        <li><strong>Expressways:</strong> 100 km/h (light vehicles), 80 km/h (trucks/buses)</li>
+                        <li><strong>National Roads:</strong> 80 km/h</li>
+                        <li><strong>City/Municipal Roads:</strong> 40 km/h</li>
+                        <li><strong>School Zones:</strong> 20 km/h</li>
+                        <li><strong>Residential Areas:</strong> 30 km/h</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">⚠️</span> No Contact Apprehension</h3>
+                    <p>Traffic violations caught by CCTV cameras:</p>
+                    <ul>
+                        <li>Running red lights</li>
+                        <li>Illegal parking</li>
+                        <li>Wrong-way driving</li>
+                        <li>Yellow lane violations</li>
+                        <li>Swerving/counter-flowing</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">🔄</span> Right of Way Rules</h3>
+                    <ul>
+                        <li>Vehicles on the main road have priority</li>
+                        <li>At intersections without signs: yield to right</li>
+                        <li>Emergency vehicles always have priority</li>
+                        <li>Pedestrians at crosswalks have priority</li>
+                        <li>At roundabouts: yield to traffic already in circle</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3><span class="icon">🚙</span> Lane Discipline</h3>
+                    <ul>
+                        <li><strong>Leftmost Lane:</strong> Overtaking only</li>
+                        <li><strong>Middle Lanes:</strong> Regular traffic flow</li>
+                        <li><strong>Rightmost Lane:</strong> Slow-moving vehicles</li>
+                        <li><strong>Yellow Lane:</strong> PUVs and motorcycles only (where marked)</li>
+                        <li>Always use signal lights when changing lanes</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">📵</span> Distracted Driving Law</h3>
+                    <p>Republic Act No. 10913 prohibits:</p>
+                    <ul>
+                        <li>Using mobile phones while driving (calls, texting, browsing)</li>
+                        <li>Exception: Hands-free devices for calls</li>
+                        <li>Exception: Emergency calls (911, etc.)</li>
+                        <li>Fine: ₱5,000 (1st offense) up to ₱15,000 (3rd offense)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TRAFFIC SIGNS SECTION -->
+            <div id="signs" class="section">
+                <div class="quick-tip">
+                    <strong>💡 Remember:</strong>
+                    Red = Stop/Prohibition, Yellow = Warning, Blue = Information, Green = Direction
+                </div>
+
+                <div class="card emergency">
+                    <h3><span class="icon">🛑</span> Regulatory Signs (Must Obey)</h3>
+                    <div class="sign-grid">
+                        <div class="sign-item">
+                            <div class="sign-icon">🛑</div>
+                            <div class="sign-label">STOP</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">⚠️</div>
+                            <div class="sign-label">YIELD</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">🚫</div>
+                            <div class="sign-label">NO ENTRY</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">↩️</div>
+                            <div class="sign-label">NO U-TURN</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">⛔</div>
+                            <div class="sign-label">NO PARKING</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">🏍️</div>
+                            <div class="sign-label">NO MOTORCYCLES</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">⚠️</span> Warning Signs</h3>
+                    <div class="sign-grid">
+                        <div class="sign-item">
+                            <div class="sign-icon">🚸</div>
+                            <div class="sign-label">PEDESTRIAN CROSSING</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">📐</div>
+                            <div class="sign-label">SHARP CURVE</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">⬆️</div>
+                            <div class="sign-label">STEEP HILL</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">🔀</div>
+                            <div class="sign-label">SLIPPERY ROAD</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">🚧</div>
+                            <div class="sign-label">ROAD WORK</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="sign-icon">🦌</div>
+                            <div class="sign-label">ANIMALS CROSSING</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card info">
+                    <h3><span class="icon">ℹ️</span> Informational Signs</h3>
+                    <ul>
+                        <li><strong>Blue Signs:</strong> Services (hospital, gas station, parking)</li>
+                        <li><strong>Green Signs:</strong> Directions and distances</li>
+                        <li><strong>Brown Signs:</strong> Tourist attractions</li>
+                        <li><strong>White Signs:</strong> Speed limits and regulations</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">🚦</span> Traffic Light Rules</h3>
+                    <ul>
+                        <li><strong>Red:</strong> Complete stop before intersection</li>
+                        <li><strong>Yellow:</strong> Prepare to stop (not speed up!)</li>
+                        <li><strong>Green:</strong> Proceed with caution</li>
+                        <li><strong>Flashing Red:</strong> Treat as STOP sign</li>
+                        <li><strong>Flashing Yellow:</strong> Proceed with caution</li>
+                        <li><strong>Green Arrow:</strong> Protected turn, still check for pedestrians</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- WEATHER SECTION -->
+            <div id="weather" class="section">
+                <div class="quick-tip">
+                    <strong>💡 Golden Rule:</strong>
+                    When weather is bad, double your following distance and reduce speed by 30-50%!
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">🌧️</span> Driving in Rain</h3>
+                    <ul>
+                        <li>Turn on headlights (even during daytime)</li>
+                        <li>Reduce speed by 30-50% depending on visibility</li>
+                        <li>Increase following distance to 5-6 seconds</li>
+                        <li>Avoid sudden braking or sharp turns</li>
+                        <li>Watch for hydroplaning (car feels like it's floating)</li>
+                        <li>If hydroplaning: ease off accelerator, don't brake</li>
+                        <li>Avoid driving through deep puddles/floods</li>
+                    </ul>
+                </div>
+
+                <div class="card emergency">
+                    <h3><span class="icon">🌊</span> Flood Safety</h3>
+                    <ul>
+                        <li><strong>NEVER drive through moving water</strong></li>
+                        <li>6 inches can cause loss of control</li>
+                        <li>12 inches can float most cars</li>
+                        <li>24 inches can sweep away most vehicles</li>
+                        <li>If stalled in water: abandon vehicle and move to high ground</li>
+                        <li>Avoid underpasses during heavy rain</li>
+                        <li>Turn around, don't drown!</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">🌫️</span> Driving in Fog</h3>
+                    <ul>
+                        <li>Use low-beam headlights (NOT high-beams)</li>
+                        <li>Use fog lights if available</li>
+                        <li>Reduce speed significantly</li>
+                        <li>Use road markings as guide</li>
+                        <li>Increase following distance</li>
+                        <li>If visibility is near zero: pull over safely</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">🌞</span> Hot Weather Driving</h3>
+                    <ul>
+                        <li>Check tire pressure (heat increases pressure)</li>
+                        <li>Monitor engine temperature gauge</li>
+                        <li>Stay hydrated but take breaks</li>
+                        <li>Use sunglasses to reduce glare</li>
+                        <li>Keep coolant and oil levels topped up</li>
+                        <li>Never leave children or pets in car</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- EMERGENCY SECTION -->
+            <div id="emergency" class="section">
+                <div class="quick-tip">
+                    <strong>💡 Emergency Number:</strong>
+                    Dial 911 for all emergencies (police, fire, medical)
+                </div>
+
+                <div class="card emergency">
+                    <h3><span class="icon">🚨</span> Emergency Hotlines</h3>
+                    <ul>
+                        <li><strong>911:</strong> National Emergency Hotline</li>
+                        <li><strong>117:</strong> Metropolitan Manila Development Authority (MMDA)</li>
+                        <li><strong>136:</strong> PNP Hotline</li>
+                        <li><strong>143:</strong> Philippine Red Cross</li>
+                        <li><strong>8888:</strong> Government Complaint Hotline</li>
+                        <li><strong>LTO Hotline:</strong> 1-3278 or 928-0961 to 65</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">💥</span> In Case of Accident</h3>
+                    <ul>
+                        <li><strong>1. Stop immediately</strong> - Never leave scene</li>
+                        <li><strong>2. Check for injuries</strong> - Call 911 if needed</li>
+                        <li><strong>3. Secure the scene</strong> - Turn on hazards, use early warning device</li>
+                        <li><strong>4. Document everything</strong> - Take photos, get witness info</li>
+                        <li><strong>5. Exchange information</strong> - License, insurance, contact details</li>
+                        <li><strong>6. Report to authorities</strong> - Call police/MMDA</li>
+                        <li><strong>7. Notify insurance</strong> - Report within 24-48 hours</li>
+                        <li><strong>8. Don't admit fault</strong> - Let insurance/authorities decide</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">🔧</span> Vehicle Breakdown</h3>
+                    <ul>
+                        <li>Move to safest spot possible (shoulder/emergency lane)</li>
+                        <li>Turn on hazard lights immediately</li>
+                        <li>Place early warning device (EWD) 10-15 meters behind car</li>
+                        <li>All passengers exit vehicle and stay off road</li>
+                        <li>Call for roadside assistance</li>
+                        <li>On expressways: call highway patrol</li>
+                        <li>Never change tire on expressway - wait for assistance</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3><span class="icon">🛠️</span> Emergency Kit Essentials</h3>
+                    <ul>
+                        <li>Early warning device (triangle)</li>
+                        <li>First aid kit</li>
+                        <li>Flashlight with extra batteries</li>
+                        <li>Jumper cables</li>
+                        <li>Basic tools (wrench, screwdriver, pliers)</li>
+                        <li>Spare tire and jack</li>
+                        <li>Fire extinguisher</li>
+                        <li>Bottled water and non-perishable food</li>
+                        <li>Reflective vest</li>
+                        <li>Phone charger (car adapter)</li>
+                    </ul>
+                </div>
+
+                <div class="card emergency">
+                    <h3><span class="icon">🔥</span> Vehicle Fire</h3>
+                    <ul>
+                        <li>Pull over immediately and turn off engine</li>
+                        <li>Everyone exit vehicle quickly</li>
+                        <li>Move at least 100 meters away</li>
+                        <li>Call 911 immediately</li>
+                        <li>If fire is small: use fire extinguisher</li>
+                        <li>NEVER open hood fully if engine is on fire</li>
+                        <li>Do not return to vehicle until cleared by authorities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SAFETY TIPS SECTION -->
+            <div id="tips" class="section">
+                <div class="quick-tip">
+                    <strong>💡 Pro Tip:</strong>
+                    Defensive driving means always having an escape route and expecting others to make mistakes!
+                </div>
+
+                <div class="card success">
+                    <h3><span class="icon">🛡️</span> Defensive Driving Techniques</h3>
+                    <ul>
+                        <li><strong>3-Second Rule:</strong> Stay 3 seconds behind vehicle ahead (4-5 in bad weather)</li>
+                        <li><strong>Scan Ahead:</strong> Look 10-15 seconds down the road</li>
+                        <li><strong>Check Mirrors:</strong> Every 5-8 seconds</li>
+                        <li><strong>Head Check:</strong> Always check blind spots before changing lanes</li>
+                        <li><strong>Anticipate:</strong> Predict what other drivers might do</li>
+                        <li><strong>Communicate:</strong> Use signals early and clearly</li>
+                        <li><strong>Stay Visible:</strong> Keep headlights on in low visibility</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">🏍️</span> Sharing Road with Motorcycles</h3>
+                    <ul>
+                        <li>Always check blind spots - motorcycles are easy to miss</li>
+                        <li>Give them full lane width (don't squeeze)</li>
+                        <li>Increase following distance</li>
+                        <li>Be extra careful at intersections</li>
+                        <li>Watch for motorcycles when opening doors</li>
+                        <li>Never attempt to share lane with motorcycle</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3><span class="icon">🚶</span> Pedestrian Safety</h3>
+                    <ul>
+                        <li>Always yield at crosswalks</li>
+                        <li>Slow down in residential areas</li>
+                        <li>Watch for children near schools and playgrounds</li>
+                        <li>Be extra cautious at night</li>
+                        <li>Look for pedestrians when turning</li>
+                        <li>Stop for school buses with flashing lights</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">😴</span> Fatigue Management</h3>
+                    <ul>
+                        <li>Don't drive if you haven't slept well</li>
+                        <li>Take 15-minute break every 2 hours</li>
+                        <li>Signs of fatigue: yawning, heavy eyelids, wandering thoughts</li>
+                        <li>Pull over if feeling drowsy - coffee is temporary fix</li>
+                        <li>Best solution: 20-minute power nap</li>
+                        <li>Avoid driving midnight to 6 AM if possible</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">🅿️</span> Parking Safety</h3>
+                    <ul>
+                        <li>Park only in designated areas</li>
+                        <li>Lock all doors and close windows</li>
+                        <li>Don't leave valuables visible</li>
+                        <li>Park in well-lit areas at night</li>
+                        <li>Back into parking spot when possible (easier exit)</li>
+                        <li>Always engage handbrake</li>
+                        <li>Leave contact number on dashboard if blocking</li>
+                    </ul>
+                </div>
+
+                <div class="card success">
+                    <h3><span class="icon">👶</span> Child Safety</h3>
+                    <ul>
+                        <li>Children under 12 must sit in back seat</li>
+                        <li>Use appropriate car seat for child's age/weight</li>
+                        <li>Never hold child in lap while driving</li>
+                        <li>Child locks on rear doors</li>
+                        <li>Teach children not to distract driver</li>
+                        <li>Never leave children unattended in vehicle</li>
+                    </ul>
+                </div>
+
+                <div class="card emergency">
+                    <h3><span class="icon">🍺</span> Alcohol & Drugs</h3>
+                    <ul>
+                        <li><strong>ZERO TOLERANCE:</strong> Don't drink and drive</li>
+                        <li>Blood Alcohol Limit: 0.05% (roughly 1 bottle beer for average person)</li>
+                        <li>Penalties: ₱2,000-₱10,000 fine + imprisonment</li>
+                        <li>No safe amount of alcohol for driving</li>
+                        <li>Plan ahead: designate driver, use taxi/Grab</li>
+                        <li>Prescription drugs can also impair - check labels</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- VIOLATIONS SECTION -->
+            <div id="violations" class="section">
+                <div class="quick-tip">
+                    <strong>💡 Remember:</strong>
+                    Prevention is better than penalty. Follow rules to stay safe and save money!
+                </div>
+
+                <div class="card emergency">
+                    <h3><span class="icon">🚫</span> Common Traffic Violations & Penalties</h3>
+                    <ul>
+                        <li><strong>Reckless Driving:</strong> ₱2,000-₱12,000</li>
+                        <li><strong>Over-speeding:</strong> ₱1,000-₱3,000</li>
+                        <li><strong>Disregarding Traffic Signs:</strong> ₱1,000-₱3,000</li>
+                        <li><strong>No License:</strong> ₱3,000 + impounding</li>
+                        <li><strong>No Registration:</strong> ₱10,000 + impounding</li>
+                        <li><strong>Drunk Driving:</strong> ₱2,000-₱10,000 + imprisonment</li>
+                        <li><strong>Using Mobile Phone:</strong> ₱5,000-₱15,000</li>
+                        <li><strong>Illegal Parking:</strong> ₱1,000-₱2,000</li>
+                        <li><strong>Seatbelt Violation:</strong> ₱1,000</li>
+                        <li><strong>Driving Without Helmet:</strong> ₱1,500 (motorcycle)</li>
+                        <li><strong>Obstruction:</strong> ₱1,000-₱2,000</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <h3><span class="icon">🎫</span> Violation Accumulation System</h3>
+                    <ul>
+                        <li><strong>1st Violation:</strong> Warning or fine</li>
+                        <li><strong>2nd Violation:</strong> Double penalty + mandatory seminar</li>
+                        <li><strong>3rd Violation:</strong> Triple penalty + license suspension (1 month)</li>
+                        <li><strong>4th Violation:</strong> License revocation</li>
+                        <li>Violations reset after 1 year of clean record</li>
+                    </ul>
+                </div>
+
+                <div class="card info">
+                    <h3><span class="icon">📄</span> What to Do When Apprehended</h3>
+                    <ul>
+                        <li>Pull over safely when signaled</li>
+                        <li>Stay calm and be respectful</li>
+                        <li>Present license, OR, and CR immediately</li>
+                        <li>Accept violation ticket if issued</li>
+                        <li>Never offer bribes - this is illegal</li>
+                        <li>Get officer's name and badge number</li>
+                        <li>Pay fine at LTO office within 15 days</li>
+                        <li>Report erring officers to LTO hotline or 8888</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><span class="icon">💰</span> How to Pay Fines</h3>
+                    <ul>
+                        <li>LTO offices nationwide</li>
+                        <li>Authorized payment centers</li>
+                        <li>Online payment (if available in your area)</li>
+                        <li>Bayad Centers and banks</li>
+                        <li>Present violation ticket and ID</li>
+                        <li>Keep official receipt as proof</li>
+                    </ul>
+                </div>
+
+                <div class="card success">
+                    <h3><span class="icon">✓</span> Tips to Avoid Violations</h3>
+                    <ul>
+                        <li>Know and follow all traffic rules</li>
+                        <li>Always carry complete documents</li>
+                        <li>Plan routes to avoid confusing intersections</li>
+                        <li>Use GPS/Waze for navigation guidance</li>
+                        <li>Stay updated on road closures and new rules</li>
+                        <li>Maintain vehicle in good condition</li>
+                        <li>Drive during daylight when unfamiliar with area</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            © 2024 Philippine Driving Safety Guide | Drive Safe, Arrive Safe | Mag-ingat sa Pagmamaneho
+        </footer>
+    </div>
+
+    <script>
+        // Get all buttons and sections
+        const buttons = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.section');
+
+        // Add click event to each button
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Get the section to show
+                const targetSection = this.getAttribute('data-section');
+                
+                // Remove active class from all buttons
+                buttons.forEach(btn => btn.classList.remove('active'));
+                
+                // Remove active class from all sections
+                sections.forEach(section => section.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Add active class to target section
+                const sectionToShow = document.getElementById(targetSection);
+                if (sectionToShow) {
+                    sectionToShow.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
